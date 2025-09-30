@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CONSUMER'S PRODUCTS</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      padding: 0;
+      margin: 0;
+      text-decoration: none;
+      box-sizing: border-box;
+      font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #1f1c2c, #928DAB);
+      background-attachment: fixed;
+      background-size: cover;
+      color: white;
+    }
+    .nav {
+      padding: 15px 40px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      margin: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo a {
+      font-weight: 700;
+      font-size: 30px;
+      background: linear-gradient(45deg, #ff6ec4, #7873f5);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    li {
+      display: inline-block;
+      margin: 0 15px;
+    }
+
+    li a {
+      color: white;
+      font-size: 18px;
+      font-weight: bold;
+      transition: color 0.3s ease, text-shadow 0.3s ease;
+    }
+
+    li a:hover {
+      color: #ff6ec4;
+      text-shadow: 0 0 8px #ff6ec4;
+    }
+
+    button {
+      margin-left: 10px;
+      border-radius: 12px;
+      padding: 10px 15px;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(45deg, #ff6ec4, #7873f5);
+      color: white;
+      font-weight: bold;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+    }
+    .section {
+      position: relative;
+      width: 98.5%;
+      height: 400px;
+      overflow: hidden;
+      margin-left: 10px;
+      border-radius: 10px;
+    }
+    .section div {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-position: center;
+      background-size: cover;
+      background-attachment: fixed;
+      opacity: 0;
+      animation: fade 25s infinite;
+    }
+    .section div:nth-child(1) {
+      background-image: url("foods.jpg");
+      animation-delay: 0s;
+    }
+    .section div:nth-child(2) {
+      background-image: url("furniture.jpg");
+      animation-delay: 5s;
+    }
+    .section div:nth-child(3) {
+      background-image: url("skincare.jpg");
+      animation-delay: 10s;
+    }
+    .section div:nth-child(4) {
+      background-image: url("dishwasher.jpg");
+      animation-delay: 15s;
+    }
+    .section div:nth-child(5) {
+      background-image: url("soap.webp");
+      animation-delay: 20s;
+    }
+    @keyframes fade {
+      0% { opacity: 0; }
+      10% { opacity: 1; }
+      20% { opacity: 1; }
+      30% { opacity: 0; }
+      100% { opacity: 0; }
+    }
+    .cards-container {
+      max-width: 1200px;
+      margin: 50px auto;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: linear-gradient(135deg, #1f1c2c, #928DAB , whitesmoke);
+      border-radius: 12px;
+      padding: 25px;
+      text-align: center;
+      color: #222;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    .card img {
+      width: 100px;
+      height: auto;
+      margin-bottom: 20px;
+    }
+
+    .card h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+
+    .card p {
+      text-align: justify;
+      font-size: 15px;
+      color: black;
+      line-height: 1.5;
+    }
+    .case-study {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, darkblue , pink);
+      padding: 40px;
+      gap: 40px;
+      flex-wrap: wrap;
+      margin-left: 10px;
+      margin-right: 10px;
+      border-radius: 10px;
+    }
+    .case-study img {
+      width: 400px;
+      border-radius: 12px;
+    }
+    .case-text {
+      max-width: 500px;
+    }
+    .case-text h2 {
+      font-size: 25px;
+      margin-bottom: 35px;
+      color: whitesmoke;
+    }
+    .case-text p {
+      text-align: justify;
+      text-indent: 20px;
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+    .case-text button {
+      padding: 12px 20px;
+      border: 2px solid white;
+      background: transparent;
+      border-radius: 8px;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+    .case-text button:hover {
+      background: white;
+      color: #0c2d57;
+    }
+    .stats {
+      background: url("consumer.jpg") center/cover no-repeat;
+      background-attachment: fixed;
+      height: 300px;
+      text-align: center;
+      padding: 100px 20px;
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      color: white;
+    }
+    .stats h3 {
+      font-size: 40px;
+    }
+    footer {
+      background: #111;
+      color: white;
+      text-align: center;
+      padding: 30px 20px;
+    }
+    .social-icons {
+      margin-top: 15px;
+    }
+    .social-icons a {
+      display: inline-block;
+      margin: 0 10px;
+      font-size: 22px;
+      color: white;
+      transition: color 0.3s ease;
+    }
+    .social-icons a:hover {
+      transform: scale(1.2);
+    }
+    .social-icons a.youtube:hover {
+      color: #FF0000;
+    }
+    .social-icons a.instagram:hover {
+      color: #E1306C;
+    }
+    .social-icons a.facebook:hover {
+      color: #1877F2;
+    }
+    .stats {
+      flex-wrap: wrap;
+    }
+    .case-study img {
+      max-width: 100%;
+      height: auto;
+    }
+    @media (max-width: 768px) {
+        .nav {
+          flex-direction: column;
+          text-align: center;
+        }
+        .nav ul {
+          margin-top: 15px;
+        }
+        .case-study {
+          flex-direction: column;
+        }
+    }
+
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="logo"><a href="LEBRON.jpg" target="_blank">BOGMALI</a></div>
+    <ul>
+      <li><a href="science.html">HOME</a></li>
+      <li><a href="product.html">PRODUCT</a></li>
+      <li><a href="developer.html">DEVELOPER</a></li>
+    </ul>
+    <div>
+      <button><a href="login.html" style="color:white; text-decoration:none;" target="_blank">LOG IN</a></button>
+      <button><a href="signup.html" style="color:white; text-decoration:none;" target="_blank">SIGN UP</a></button>
+    </div>
+  </nav>
+  <div class="section">
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+  </div>
+  <br>
+  <header><h1 style="text-align: center; padding-top: 35px; font-family: brush script mt, cursive; color: black;">FACTS AND FUN FACTS ABOUT CONSUMER'S PRODUCT</h1></header>
+  <div class="cards-container">
+    <div class="card">
+      <img src="foods.jpg" style="height: 150px; width: 200px;" alt="food">
+      <h3>Food Product</h3>
+      <p>Food products are convenience goods, often purchased daily. Labels must show nutrition facts, expiration dates, and ingredients by law. Processed foods account for over 70% of grocery store sales worldwide.</p>
+    </div>
+
+    <div class="card">
+      <img src="furniture.jpg" style="height: 150px; width: 200px;" alt="Furniture">
+      <h3>Furniture Product</h3>
+      <p>Furniture is usually a shopping product, since consumers compare quality, price, and style before buying. The global furniture market is worth over $500 billion. IKEA is the largest furniture retailer in the world, with over 12,000 product designs.</p>
+    </div>
+
+    <div class="card">
+      <img src="dishwasher.jpg" style="height: 150px; width: 200px;" alt="Dishwashing">
+      <h3>Dishwashing Product</h3>
+      <p>Dishwashing products are convenience goods, bought frequently for household use. There are two major types: manual dishwashing liquid and automatic dishwasher detergents. Most dishwashing liquids contain surfactants that break down grease and food particles.</p>
+    </div>
+    <div class="card">
+      <img src="soap.webp" style="height: 150px; width: 200px;" alt="Hygienic">
+      <h3>Hygienic Product</h3>
+      <p>Personal hygiene products include soap, shampoo, toothpaste, deodorant, and skincare items. The global skincare market alone is valued at $150+ billion. Antibacterial soaps were banned in some countries because they were no more effective than regular soap.</p>
+    </div>
+  </div>
+  <div class="case-study">
+    <img src="store-shelves.jpg.webp" style="width: 600px; height: 350px;" alt="products">
+    <div class="case-text">
+      <h2>Consumer's Product</h2>
+      <p>Consumer products are goods purchased by individuals for personal use, not for resale or production. About 70% of consumers are more likely to buy products from brands they recognize and trust. Around 72% of consumers say packaging design influences their purchasing decision. Studies show that 60% of supermarket purchases are unplanned and made on impulse.</p>
+      <button><a href="https://en.wikipedia.org/wiki/Consumer" target="_blank">Learn more</a></button>
+    </div>
+  </div>
+<div class="stats">
+  <div>
+    <h3>72%</h3>
+    <p>Consumers say packaging influences their buying decision</p>
+  </div>
+  <div>
+    <h3>60%</h3>
+    <p>Supermarket purchases are unplanned impulse buys</p>
+  </div>
+  <div>
+    <h3>70%</h3>
+    <p>Prefer buying from trusted and familiar brands</p>
+  </div>
+  <div>
+    <h3>$500B+</h3>
+    <p>Global furniture market value</p>
+  </div>
+</div>
+
+  <footer>
+    <p>&copy; 2025 Consumer's Products | All Rights Reserved</p>
+    <div class="social-icons">
+      <a href="https://www.youtube.com/@abdulcard3859" class="youtube" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="https://www.instagram.com/_slimreaper.zx/" class="instagram" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://www.facebook.com/LordDracula12" class="facebook" target="_blank"><i class="fab fa-facebook"></i></a>
+    </div>
+  </footer>
+</body>
+</html>
